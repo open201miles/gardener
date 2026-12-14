@@ -628,7 +628,7 @@ Detailed license information, full dependency SBOM, SPDX identifiers, `RunAsInvo
 
 Gardener is a **local, single-user tool with unprivileged user-mode execution**. Tool execution (`run()`) executes code with your standard user permissions. Only absorb, store, and execute code from trusted sources.
 
-- **Vulnerability Reporting**: Report security vulnerabilities to [security@ellmos.ai](mailto:security@ellmos.ai) or via private GitHub Security Advisory.
+- **Vulnerability Reporting**: See [SECURITY.md](SECURITY.md): private GitHub Security Advisory when enabled, otherwise a minimal `Security contact request` issue without technical details.
 - **Security SLA**: Committed initial response within **48 hours** and issue triage within **5 business days**. See [SECURITY.md](SECURITY.md).
 
 ### Sibling Projects & Ecosystem Matrix

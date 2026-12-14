@@ -19,6 +19,7 @@
   - Formatierungsartefakt (Tab-Zeichen) im Changelog behoben.
   - Testsuite auf 239 gesammelte Tests (`pytest --collect-only -q`) erweitert; Badges, `llms.txt` und Vertragstests auf diese Zahl angeglichen.
   - `MARKETING-LOG.txt` (interner Agenten-Log) aus dem Tracking genommen (`git rm --cached`), in `.gitignore` aufgenommen; Verweise in READMEs, `llms.txt`, `pyproject.toml` und Tests entfernt.
+  - `SECURITY.md`/READMEs: nicht als zustellbar verifizierte E-Mail-Adressen entfernt; solange Private Vulnerability Reporting deaktiviert ist, gilt eine minimale `Security contact request`-Issue ohne technische Details als Ausweg.
   - Geräte-/Hostnamen aus `.gitignore`, Changelog, Tests und Agentendateien durch generische Muster bzw. Platzhalter ersetzt.
 
 ### Pfad B: Bilinguale Query-Syntax-Architektur, Sequenzdiagramm-Präzisierung & Badges-Währung (2026-11-02)

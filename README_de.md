@@ -606,7 +606,7 @@ Detaillierte Lizenzinformationen, die vollständige Level 1 Software-Stückliste
 
 Gardener ist ein **lokales Werkzeug für Einzelbenutzer mit unprivilegierter Ausführung**. Die Ausführung von Werkzeugen (`run()`) erfolgt mit den Rechten Ihres regulären Benutzerkontos. Absorbieren, speichern und führen Sie nur Inhalte aus, denen Sie vertrauen.
 
-- **Schwachstellenmeldung**: Sicherheitsrelevante Funde bitte vertraulich an [security@ellmos.ai](mailto:security@ellmos.ai) oder über GitHub Security Advisories melden.
+- **Schwachstellenmeldung**: Siehe [SECURITY.md](SECURITY.md): vertraulich über GitHub Security Advisories, sofern aktiviert, sonst über ein minimales Issue `Security contact request` ohne technische Details.
 - **Sicherheits-SLA**: Garantierte Erstreaktion innerhalb von **48 Stunden** und Triage innerhalb von **5 Werktagen**. Siehe [SECURITY.md](SECURITY.md).
 
 ### Geschwisterwerkzeuge & Ökosystem-Matrix
