@@ -381,7 +381,7 @@ class TestGardenerCore(GardenerTempCase):
         self.assertEqual(build_and("beleg-scanner"), '"beleg-scanner"')
         self.assertEqual(build_and("beleg-scanner rechnung"), '"beleg-scanner" "rechnung"')
         self.assertEqual(build_and("beleg-scan*"), '"beleg-scan"*')
-        self.assertEqual(build_and('C:\\Users\\lukas\\file.txt'), '"C:\\Users\\lukas\\file.txt"')
+        self.assertEqual(build_and('C:\\Users\\test\\file.txt'), '"C:\\Users\\test\\file.txt"')
 
         # Preserves boolean operators by returning None (allowing native FTS evaluation)
         self.assertIsNone(build_and("beleg AND rechnung"))
@@ -1340,7 +1340,7 @@ class TestGardenerCore(GardenerTempCase):
         )
         self.af.put(
             "config-path",
-            content="Die Konfiguration liegt unter C:\\Users\\lukas\\config.json für das Backup.",
+            content="Die Konfiguration liegt unter C:\\Users\\test\\config.json für das Backup.",
             type="config",
         )
         self.af.put(
@@ -1363,11 +1363,11 @@ class TestGardenerCore(GardenerTempCase):
         self.assertIn(">>>beleg-scanner<<<", hits[0]["snippet"])
 
         # 3. Windows path with backslashes
-        hits = self.af.find("C:\\Users\\lukas", with_snippets=True)
+        hits = self.af.find("C:\\Users\\test", with_snippets=True)
         self.assertTrue(len(hits) >= 1)
         self.assertEqual(hits[0]["name"], "config-path")
         self.assertIn("snippet", hits[0])
-        self.assertIn(">>>C:\\Users\\lukas<<<", hits[0]["snippet"])
+        self.assertIn(">>>" + "C:\\Users\\test" + "<<<", hits[0]["snippet"])
 
         # 4. Parentheses
         hits = self.af.find("(2026)", with_snippets=True)

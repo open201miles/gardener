@@ -27,7 +27,6 @@ class TestMetadataParity(unittest.TestCase):
         self.notice_path = ROOT / "NOTICE"
         self.llms_txt_path = ROOT / "llms.txt"
         self.changelog_path = ROOT / "CHANGELOG.md"
-        self.marketing_log_path = ROOT / "MARKETING-LOG.txt"
         self.gitignore_path = ROOT / ".gitignore"
         self.manifest_in_path = ROOT / "MANIFEST.in"
 
@@ -45,7 +44,6 @@ class TestMetadataParity(unittest.TestCase):
         self.notice = self.notice_path.read_text(encoding="utf-8")
         self.llms_txt = self.llms_txt_path.read_text(encoding="utf-8")
         self.changelog = self.changelog_path.read_text(encoding="utf-8")
-        self.marketing_log = self.marketing_log_path.read_text(encoding="utf-8")
         self.gitignore = self.gitignore_path.read_text(encoding="utf-8")
 
     def test_pyproject_version_matches(self):
@@ -60,9 +58,9 @@ class TestMetadataParity(unittest.TestCase):
         self.assertIn(f"[{version}]", self.changelog)
 
     def test_readme_badges_and_test_count(self):
-        # Assert test badges show 229 passed
-        self.assertIn("tests-233%20passed-brightgreen.svg", self.readme_en)
-        self.assertIn("tests-233%20passed-brightgreen.svg", self.readme_de)
+        # Assert test badges show 239 passed
+        self.assertIn("tests-239%20passed-brightgreen.svg", self.readme_en)
+        self.assertIn("tests-239%20passed-brightgreen.svg", self.readme_de)
 
         # Assert Level 1 SBOM badge
         self.assertIn("Level_1_SBOM-Plain_Text_Audited-brightgreen.svg", self.readme_en)
@@ -103,12 +101,11 @@ class TestMetadataParity(unittest.TestCase):
 
     def test_llms_txt_consistency(self):
         self.assertIn("Last-checked: 2026-11-02", self.llms_txt)
-        self.assertIn("233 passing tests", self.llms_txt)
+        self.assertIn("239 passing tests", self.llms_txt)
         self.assertIn("https://github.com/open201miles/gardener", self.llms_txt)
         self.assertIn("open201miles/gardener", self.llms_txt)
         self.assertIn("NOTICE", self.llms_txt)
         self.assertIn("SECURITY.md", self.llms_txt)
-        self.assertIn("MARKETING-LOG", self.llms_txt)
         self.assertIn("THIRD_PARTY_LICENSES", self.llms_txt)
         self.assertIn("THIRD_PARTY_LICENSES.txt", self.llms_txt)
         self.assertIn("[PERSONA-01]", self.llms_txt)
@@ -308,7 +305,7 @@ class TestMetadataParity(unittest.TestCase):
         for key in (
             "Homepage", "Documentation", "Repository", "Source Code", "Issues", "Bug Tracker",
             "Changelog", "Security", "Notice", "Parent Organization", "Umbrella", "Umbrella Ecosystem",
-            "LLM Ready", "Marketing Log", "Third-Party Licenses", "Level 1 SBOM",
+            "LLM Ready", "Third-Party Licenses", "Level 1 SBOM",
             "Third-Party Licenses (Text)", "Plain-Text License"
         ):
             self.assertIn(f'"{key}" = ' if " " in key else f"{key} = ", self.pyproject)
@@ -364,13 +361,10 @@ class TestMetadataParity(unittest.TestCase):
         self.assertIn("* (copy)*", self.gitignore)
         self.assertIn("* (kopie)*", self.gitignore)
         self.assertIn("*-WORKSTATION*", self.gitignore)
-        self.assertIn("*-WORKSTATION-LG*", self.gitignore)
         self.assertIn("*-ASUS*", self.gitignore)
-        self.assertIn("*-ASUS-GEI*", self.gitignore)
+        self.assertIn("MARKETING-LOG.txt", self.gitignore)
         self.assertIn("*-LAPTOP*", self.gitignore)
         self.assertIn("*-Mac Studio*", self.gitignore)
-        self.assertIn("*-MacBook*", self.gitignore)
-        self.assertIn("*-IDEAPAD*", self.gitignore)
         self.assertIn("*.sync-temp-*", self.gitignore)
         self.assertIn(".pytest_temp/", self.gitignore)
         self.assertIn("*.orig", self.gitignore)
@@ -379,20 +373,7 @@ class TestMetadataParity(unittest.TestCase):
         self.assertIn(".pytest_cache/", self.gitignore)
         self.assertIn(".coverage.*", self.gitignore)
 
-    def test_marketing_log_and_changelog_recency(self):
-        self.assertTrue(self.marketing_log_path.is_file(), "MARKETING-LOG.txt must exist")
-        self.assertIn("2026-09-08", self.marketing_log)
-        self.assertIn("2026-09-16", self.marketing_log)
-        self.assertIn("2026-09-18", self.marketing_log)
-        self.assertIn("2026-09-26", self.marketing_log)
-        self.assertIn("2026-09-28", self.marketing_log)
-        self.assertIn("2026-09-30", self.marketing_log)
-        self.assertIn("2026-10-01", self.marketing_log)
-        self.assertIn("2026-10-02", self.marketing_log)
-        self.assertIn("2026-10-03", self.marketing_log)
-        self.assertIn("Pfad A", self.marketing_log)
-        self.assertIn("Pfad B", self.marketing_log)
-        self.assertIn("open201miles/gardener", self.marketing_log)
+    def test_changelog_recency(self):
         self.assertIn("2026-09-08", self.changelog)
         self.assertIn("2026-09-16", self.changelog)
         self.assertIn("2026-09-18", self.changelog)

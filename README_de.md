@@ -14,7 +14,7 @@
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-yellow.svg)](LICENSE)
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Verifiziert: 2026-11-02](https://img.shields.io/badge/verified-2026--11--02-blue.svg)](https://github.com/open201miles/gardener)
-[![Tests: 233 bestanden](https://img.shields.io/badge/tests-233%20passed-brightgreen.svg)](https://github.com/open201miles/gardener)
+[![Tests: 239 bestanden](https://img.shields.io/badge/tests-239%20passed-brightgreen.svg)](https://github.com/open201miles/gardener)
 [![Level 1 SBOM: Plain-Text geprüft](https://img.shields.io/badge/Level_1_SBOM-Plain_Text_Audited-brightgreen.svg)](THIRD_PARTY_LICENSES.txt)
 [![Ausführung: RunAsInvoker](https://img.shields.io/badge/execution-RunAsInvoker-success.svg)](THIRD_PARTY_LICENSES.md)
 [![Datenschutz: Local-First](https://img.shields.io/badge/datenschutz-Local--First%20%7C%20Zero--Egress-brightgreen.svg)](SECURITY.md)
@@ -27,7 +27,7 @@
 > [!NOTE]
 > **LLM / Agenten-Integration**: Gardener stellt ein Ein-Tabellen-FTS5-SQLite-Substrat (`gardener.db` / `user.db`) mit den Primitiven `find`, `get`, `put` und `run` bereit. Siehe [`llms.txt`](llms.txt) für maschinenlesbare Spezifikationen.
 
-**🇬🇧 [English Version](README.md)** | **⚖️ [Attribution NOTICE](NOTICE)** | **🛡️ [Sicherheitsrichtlinie](SECURITY.md)** | **📜 [Drittanbieter-Lizenzen (Markdown)](THIRD_PARTY_LICENSES.md)** | **📄 [Level 1 SBOM (Plain Text)](THIRD_PARTY_LICENSES.txt)** | **📝 [Changelog](CHANGELOG.md)** | **📋 [llms.txt](llms.txt)** | **📊 [Marketing-Log](MARKETING-LOG.txt)**
+**🇬🇧 [English Version](README.md)** | **⚖️ [Attribution NOTICE](NOTICE)** | **🛡️ [Sicherheitsrichtlinie](SECURITY.md)** | **📜 [Drittanbieter-Lizenzen (Markdown)](THIRD_PARTY_LICENSES.md)** | **📄 [Level 1 SBOM (Plain Text)](THIRD_PARTY_LICENSES.txt)** | **📝 [Changelog](CHANGELOG.md)** | **📋 [llms.txt](llms.txt)**
 
 > Status: Prototyp (v0.4.2) | Autor: Lukas Geiger + Claude
 

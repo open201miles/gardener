@@ -72,17 +72,9 @@ uv.lock
 * (Kopie)*
 *conflicted copy*
 *-WORKSTATION*
-*-WORKSTATION-LG*
-*_WORKSTATION*
-*_WORKSTATION-LG*
-*-WORKSTATION.*
-*-WORKSTATION-LG.*
 *-ASUS*
-*-ASUS-GEI*
 *-LAPTOP*
 *-Mac Studio*
-*-MacBook*
-*-IDEAPAD*
 *.sync-temp-*
 
 # Merge- und Patch-Rückstände
@@ -120,3 +112,7 @@ wheelhouse/
 Thumbs.db
 ehthumbs.db
 Desktop.ini
+
+# Private agent logs (never tracked in the public repository)
+MARKETING-LOG.txt
+TODO.md

@@ -1,7 +1,7 @@
 # AGENTS.md — Multi-Agent Governance & Operations for Gardener
 
 > **Modul:** `open201miles/gardener`  
-> **Kanonischer Quellpfad:** `C:\_Local_DEV\repos\gardener`  
+> **Kanonischer Quellpfad:** `<LOCAL_DEV>\repos\gardener`  
 > **Spiegel / Referenz (je Host):** `%USERPROFILE%\OneDrive\.TOPICS\.AI\.MODULES\.MEMORY\gardener`
 > **Zentrales Log- & Registrierungsverfahren (je Host):** `%USERPROFILE%\OneDrive\.SYNC\workstation\antigravity-automations-reference\`
 
@@ -27,7 +27,7 @@ Zusammenarbeit im drei Musketiere Systemverbund:
 
 1. **Bootloader Document Traversal (`HOOK-DOC-TRAVERSAL-01`):** Vor Arbeiten stets `AGENTS.md`, `CLAUDE.md`, `README.md`, `DESIGN.md` und `KONZEPT.md` lesen.
 2. **Lock Security Protocol (`HOOK-WORKFLOW-HYGIENE-01`):** Strikte Vorab-Prüfung auf `LOCK*.txt` / `LOCK.user*.txt`. Bei Vorhandensein Schreibzugriffe sofort unterbinden (SKIP/READONLY).
-3. **Pfad-Autorität (`HOOK-PATH-VALIDATION-01`):** Code-Entwicklung ausschließlich im lokalen Quellordner (`C:\_Local_DEV\repos\gardener`). OneDrive dient nur als Spiegel/Sicherung.
+3. **Pfad-Autorität (`HOOK-PATH-VALIDATION-01`):** Code-Entwicklung ausschließlich im lokalen Quellordner (`<LOCAL_DEV>\repos\gardener`). OneDrive dient nur als Spiegel/Sicherung.
 4. **Visuals & Guardrails (`HOOK-BANNER-ASSET-01`):** Keine doppelten Header-Banners oder überschriebene Assets generieren.
 
 ### Host-Auflösung

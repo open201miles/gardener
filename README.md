@@ -14,7 +14,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Verified: 2026-11-02](https://img.shields.io/badge/verified-2026--11--02-blue.svg)](https://github.com/open201miles/gardener)
-[![Tests: 233 passed](https://img.shields.io/badge/tests-233%20passed-brightgreen.svg)](https://github.com/open201miles/gardener)
+[![Tests: 239 passed](https://img.shields.io/badge/tests-239%20passed-brightgreen.svg)](https://github.com/open201miles/gardener)
 [![Level 1 SBOM: Plain Text Audited](https://img.shields.io/badge/Level_1_SBOM-Plain_Text_Audited-brightgreen.svg)](THIRD_PARTY_LICENSES.txt)
 [![Execution: RunAsInvoker](https://img.shields.io/badge/execution-RunAsInvoker-success.svg)](THIRD_PARTY_LICENSES.md)
 [![Privacy: Local-First](https://img.shields.io/badge/privacy-Local--First%20%7C%20Zero--Egress-brightgreen.svg)](SECURITY.md)
@@ -27,7 +27,7 @@
 > [!NOTE]
 > **LLM / Agent Integration**: Gardener provides a single-table FTS5 SQLite substrate (`gardener.db` / `user.db`) with `find`, `get`, `put`, and `run` primitives. See [`llms.txt`](llms.txt) for machine-readable context.
 
-**🇩🇪 [Deutsche Version](README_de.md)** | **⚖️ [Attribution NOTICE](NOTICE)** | **🛡️ [Security Policy](SECURITY.md)** | **📜 [Third-Party Licenses (Markdown)](THIRD_PARTY_LICENSES.md)** | **📄 [Level 1 SBOM (Plain Text)](THIRD_PARTY_LICENSES.txt)** | **📝 [Changelog](CHANGELOG.md)** | **📋 [llms.txt](llms.txt)** | **📊 [Marketing Log](MARKETING-LOG.txt)**
+**🇩🇪 [Deutsche Version](README_de.md)** | **⚖️ [Attribution NOTICE](NOTICE)** | **🛡️ [Security Policy](SECURITY.md)** | **📜 [Third-Party Licenses (Markdown)](THIRD_PARTY_LICENSES.md)** | **📄 [Level 1 SBOM (Plain Text)](THIRD_PARTY_LICENSES.txt)** | **📝 [Changelog](CHANGELOG.md)** | **📋 [llms.txt](llms.txt)**
 
 > Status: Prototype (v0.4.2) | Author: Lukas Geiger + Claude
 
