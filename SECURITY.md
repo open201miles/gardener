@@ -38,13 +38,9 @@
 
 If you discover a security issue or vulnerability in Gardener OS:
 
-1. **Do not create a public GitHub issue.**
-2. Report via **GitHub Private Vulnerability Reporting** at [github.com/open201miles/gardener/security/advisories](https://github.com/open201miles/gardener/security/advisories).
-3. Or email the maintainers directly:
-   - `security@ellmos.ai`
-   - `security@open-bricks.org`
-   - `support@lukasgeiger.com`
-   - `lukas@open-bricks.org`
+1. **Do not post vulnerability details in a public GitHub issue.**
+2. Preferred: **GitHub Private Vulnerability Reporting** at [github.com/open201miles/gardener/security/advisories](https://github.com/open201miles/gardener/security/advisories). As of 2026-12-14 private vulnerability reporting is disabled on this repository, so this form may not be available yet.
+3. Fallback (minimal contact request): open an [issue titled `Security contact request`](https://github.com/open201miles/gardener/issues/new?title=Security+contact+request) that contains **no technical details** (no affected component, no reproduction steps, no exploit). The maintainer replies there and agrees a private channel with you. No e-mail address is published here because none has been verified as deliverable.
 
 **Response SLA:** We acknowledge vulnerability reports within 48 hours and provide an initial triage assessment within 5 business days, coordinating fixes prior to public disclosure.
 
@@ -84,12 +80,8 @@ If you discover a security issue or vulnerability in Gardener OS:
 
 Wenn Sie eine Sicherheitslücke oder ein Datenschutzproblem in Gardener OS entdecken:
 
-1. **Erstellen Sie bitte kein öffentliches GitHub-Issue.**
-2. Nutzen Sie das **GitHub Private Vulnerability Reporting** unter [github.com/open201miles/gardener/security/advisories](https://github.com/open201miles/gardener/security/advisories).
-3. Oder schreiben Sie direkt an die Maintainer:
-   - `security@ellmos.ai`
-   - `security@open-bricks.org`
-   - `support@lukasgeiger.com`
-   - `lukas@open-bricks.org`
+1. **Veröffentlichen Sie keine Details einer Sicherheitslücke in einem öffentlichen GitHub-Issue.**
+2. Bevorzugt: **GitHub Private Vulnerability Reporting** unter [github.com/open201miles/gardener/security/advisories](https://github.com/open201miles/gardener/security/advisories). Stand 2026-12-14 ist Private Vulnerability Reporting in diesem Repository deaktiviert, das Formular steht daher möglicherweise noch nicht zur Verfügung.
+3. Ausweg (minimale Kontaktanfrage): Eröffnen Sie ein [Issue mit dem Titel `Security contact request`](https://github.com/open201miles/gardener/issues/new?title=Security+contact+request) **ohne technische Details** (keine betroffene Komponente, keine Reproduktionsschritte, kein Exploit). Der Maintainer antwortet dort und vereinbart mit Ihnen einen privaten Kanal. Hier ist keine E-Mail-Adresse angegeben, weil keine als zustellbar verifiziert ist.
 
 **Reaktionszeit (SLA):** Wir bestätigen Meldungen innerhalb von 48 Stunden, liefern innerhalb von 5 Werktagen eine erste Einschätzung (Triage) und koordinieren die Behebung vor der Veröffentlichung.

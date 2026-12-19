@@ -760,10 +760,10 @@ class TestAgentTranscriptSource(ObserveSourceTestCase):
         history_path = self.foreign / "gemini-history.jsonl"
         self._write_jsonl(history_path, [
             {"display": "Plane die Wartung fuer das Modul.",
-             "timestamp": 1785207256664, "workspace": "C:\\Users\\lukas",
+             "timestamp": 1785207256664, "workspace": "C:\\Users\\test",
              "conversationId": "conv-agy-1"},
             {"display": "/skills",
-             "timestamp": 1785207269753, "workspace": "C:\\Users\\lukas",
+             "timestamp": 1785207269753, "workspace": "C:\\Users\\test",
              "conversationId": "conv-agy-1", "type": "slash_command"},
         ])
         self.af.observe_source_add(

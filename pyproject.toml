@@ -14,6 +14,8 @@ license = "MIT"
 license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md", "THIRD_PARTY_LICENSES.txt"]
 authors = [{ name = "Lukas Geiger" }]
 requires-python = ">=3.10"
+dependencies = []
+
 keywords = [
     "agent-framework",
     "ai-agent",
@@ -53,6 +55,15 @@ classifiers = [
     "Topic :: System :: Operating System",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.5",
+]
+test = [
+    "pytest>=7.0",
+]
+
 [project.urls]
 Homepage = "https://github.com/open201miles/gardener#readme"
 Documentation = "https://github.com/open201miles/gardener#readme"
@@ -67,7 +78,6 @@ Notice = "https://github.com/open201miles/gardener/blob/master/NOTICE"
 "Umbrella Ecosystem" = "https://github.com/open-bricks"
 Umbrella = "https://github.com/open-bricks"
 "LLM Ready" = "https://github.com/open201miles/gardener/blob/master/llms.txt"
-"Marketing Log" = "https://github.com/open201miles/gardener/blob/master/MARKETING-LOG.txt"
 "Third-Party Licenses" = "https://github.com/open201miles/gardener/blob/master/THIRD_PARTY_LICENSES.md"
 "Third-Party Licenses (Text)" = "https://github.com/open201miles/gardener/blob/master/THIRD_PARTY_LICENSES.txt"
 "Level 1 SBOM" = "https://github.com/open201miles/gardener/blob/master/THIRD_PARTY_LICENSES.txt"

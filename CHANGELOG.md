@@ -2,6 +2,26 @@
  
 ## [Unreleased]
 
+### Repository-Hygiene, CI-Matrix-Härtung (pip check), PEP 621 Metadaten & MANIFEST.in Packaging (2026-11-07)
+
+- **PEP 621 Metadaten-Härtung (`pyproject.toml`)**:
+  - Explizites `dependencies = []` zur Bestätigung des Zero-External-Dependencies-Architekturstandards (Standardbibliothek only) deklariert.
+  - `[project.optional-dependencies]` für Entwicklung und Tests (`dev = ["pytest>=7.0", "ruff>=0.5"]`, `test = ["pytest>=7.0"]`) nach PEP 621 spezifiziert.
+  - Setuptools Package-Data (`locales/*.json`) zur Sicherstellung vollständiger Übersetzungsdaten in Distributionen hinzugefügt.
+- **Packaging & Source-Distribution (`MANIFEST.in`)**:
+  - `MANIFEST.in` angelegt: Garantiert die vollständige Einbindung von Lizenzdateien (`LICENSE`, `NOTICE`, `THIRD_PARTY_LICENSES.*`), Modulmanifest (`ellmos-module.v2.json`), Referenzquellen (`sources.reference.json`), Lokalisierungen (`locales/*.json`) und Dokumentation in Source-Tarballs (sdist).
+- **CI-Matrix-Härtung (`.github/workflows/ci.yml`)**:
+  - `python -m pip check` als deterministischen Konsistenzprüfschritt nach der Paketinstallation über alle Betriebssysteme (Ubuntu, Windows, macOS) und Python-Versionen (3.10-3.13) integriert.
+- **Git-Hygiene (`.gitignore`)**:
+  - Dateimuster für Type-Checker-Caches (`.mypy_cache/`), kompilierte Windows-Binärmodule (`*.pyd`) und IDE-Verzeichnisse (`.idea/`, `.vscode/`, `*.sublime-*`) gehärtet.
+- **Vertragstests & Metadaten-Parität (`tests/test_metadata.py`, `README.md`, `README_de.md`, `llms.txt`)**:
+  - Neue Vertragstests `test_pep621_explicit_dependencies_contract` und `test_manifest_in_and_package_data_integrity` implementiert.
+  - Formatierungsartefakt (Tab-Zeichen) im Changelog behoben.
+  - Testsuite auf 239 gesammelte Tests (`pytest --collect-only -q`) erweitert; Badges, `llms.txt` und Vertragstests auf diese Zahl angeglichen.
+  - `MARKETING-LOG.txt` (interner Agenten-Log) aus dem Tracking genommen (`git rm --cached`), in `.gitignore` aufgenommen; Verweise in READMEs, `llms.txt`, `pyproject.toml` und Tests entfernt.
+  - `SECURITY.md`/READMEs: nicht als zustellbar verifizierte E-Mail-Adressen entfernt; solange Private Vulnerability Reporting deaktiviert ist, gilt eine minimale `Security contact request`-Issue ohne technische Details als Ausweg.
+  - Geräte-/Hostnamen aus `.gitignore`, Changelog, Tests und Agentendateien durch generische Muster bzw. Platzhalter ersetzt.
+
 ### Pfad B: Bilinguale Query-Syntax-Architektur, Sequenzdiagramm-Präzisierung & Badges-Währung (2026-11-02)
 
 - **Bilinguale Abfrage- und Filtersyntax-Architektur (Section 8 in `README.md` & `README_de.md`)**:
@@ -33,7 +53,7 @@
 - **Vertragstests & Metadaten-Parität (`tests/test_gardener_core.py`, `tests/test_metadata.py`, `README.md`, `README_de.md`, `llms.txt`, `MARKETING-LOG.txt`)**:
   - Neuer Vertragstest `test_german_column_aliases_and_plus_operator_contract` sowie Erweiterung von `test_find_with_inline_filters_and_column_aliases` in `tests/test_gardener_core.py`.
   - Testsuite von 227 auf **229 passed, 35 subtests passed** (100% grün) erhöht; Badges und Dokumentation auf Stand 2026-10-03 aktualisiert.
-  - Test-Härtung (	ests/test_sleep_union.py): Pfadauflösung zu gardener.py über Path(__file__) gegen CWD-Abweichungen abgesichert.
+  - Test-Härtung (tests/test_sleep_union.py): Pfadauflösung zu gardener.py über Path(__file__) gegen CWD-Abweichungen abgesichert.
 
 ### FTS5/LIKE Reines Negations-Routing & Wiederholte Inline-Filter Akkumulierung (2026-10-02)
 
@@ -237,7 +257,7 @@
   - Hardened `.github/workflows/label-sync.yml` with `timeout-minutes: 5` and concurrency control (`cancel-in-progress: true`).
   - Added editable package installation check (`pip install -e .`) in `.github/workflows/ci.yml` dependencies step to guarantee package metadata and CLI entrypoint integrity on all operating systems (Ubuntu, Windows, macOS) across Python 3.10-3.13.
 - **Multi-Host Cloud-Sync & Defensive Ignore Hardening (`.gitignore`)**:
-  - Added multi-host tokens and conflict protection patterns (`*-WORKSTATION-LG*`, `*-ASUS-GEI*`, `*-MacBook*`, `*-IDEAPAD*`, `*_WORKSTATION*`, `*_WORKSTATION-LG*`, `*-WORKSTATION.*`, `*-WORKSTATION-LG.*`).
+  - Added multi-host tokens and conflict protection patterns (device-name suffix patterns, later replaced by generic conflict patterns).
   - Hardened lock-system defense patterns (`LOCK.user.*`, `LOCK.until.*`, `LOCK.condition.*`, `LOCK.permissions.json`, `.automation-lock`).
   - Added test runner temporary directories (`.pytest_temp/`, `.pytest_tmp*/`, `.tox/`) and OS/editor artifacts (`.DS_Store`, `Thumbs.db`, `ehthumbs.db`, `Desktop.ini`, `*.swp`, `*.swo`).
 - **PEP 621 Standard URLs & Ruff Linter Expansion (`pyproject.toml`)**:
@@ -378,7 +398,7 @@
 - **FTS5 Tokenizer & Sanitization (`_tokenize_query`, `_build_fts_and_query`)**: Added query tokenization and safe quoting for special characters (hyphens `-`, colons `:`, slashes `/`, backslashes `\`, parentheses `()`) and unclosed quotes. This prevents SQLite FTS5 syntax errors (such as `OperationalError: no such column: ...` caused by hyphens being interpreted as column operations or column subtractions).
 - **Exact Multi-Word AND Matching**: Multi-word queries with hyphens (e.g. `beleg-scanner rechnung`) now reliably evaluate as an FTS5 AND search first, returning precise matches containing all query tokens before falling back to OR search.
 - **Prefix Matching with Hyphens (`beleg-scan*`)**: Implemented safe prefix query quoting (`"beleg-scan"*`), allowing wildcard prefix searches on hyphenated names and tools in FTS5 that previously yielded zero results or syntax errors.
-- **Highlighted Snippets & BM25 Relevance Retention**: Retained full FTS5 snippet generation (`with_snippets=True`, e.g. for `search_gui.py`) and BM25 ranking on hyphenated queries and file paths (e.g. `C:\Users\lukas`), which previously fell back to LIKE without snippets.
+- **Highlighted Snippets & BM25 Relevance Retention**: Retained full FTS5 snippet generation (`with_snippets=True`, e.g. for `search_gui.py`) and BM25 ranking on hyphenated queries and file paths (e.g. `C:\Users\test`), which previously fell back to LIKE without snippets.
 - **Test Suite & Metadata Expansion**: Added 4 unit tests (`test_tokenize_query_and_build_fts_and_query_helpers`, `test_find_with_hyphens_special_chars_and_snippets`, `test_multi_word_and_priority_with_hyphenated_terms`, `test_find_unclosed_quote_tolerance`). Synchronized test badges and metadata across `README.md`, `README_de.md`, `llms.txt`, and `tests/test_metadata.py`.
 
 ### Targeted freshness for provenance lookup (2026-09-09)
@@ -558,7 +578,7 @@ empty list without anyone noticing.
 Fixed: the never-index list missed Windows paths on non-Windows hosts.
 
 - `sources.is_excluded()` split its argument with the host's own path
-  rules, so on Linux and macOS a raw `C:\_Local_DEV\CREDENTIALS\x.md`
+  rules, so on Linux and macOS a raw `<LOCAL_DEV>\CREDENTIALS\x.md`
   arrived as a single segment and never matched `credentials`. Backslashes
   now count as separators everywhere -- the block list fails closed on any
   host. The CI runs on Linux and had been red on exactly these two cases
