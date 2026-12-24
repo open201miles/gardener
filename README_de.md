@@ -13,12 +13,7 @@
 [![Plattformen](https://img.shields.io/badge/plattformen-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg)](https://github.com/open201miles/gardener)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-yellow.svg)](LICENSE)
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
-[![Verifiziert: 2026-11-02](https://img.shields.io/badge/verified-2026--11--02-blue.svg)](https://github.com/open201miles/gardener)
-[![Tests: 239 bestanden](https://img.shields.io/badge/tests-239%20passed-brightgreen.svg)](https://github.com/open201miles/gardener)
-[![Level 1 SBOM: Plain-Text geprüft](https://img.shields.io/badge/Level_1_SBOM-Plain_Text_Audited-brightgreen.svg)](THIRD_PARTY_LICENSES.txt)
 [![Ausführung: RunAsInvoker](https://img.shields.io/badge/execution-RunAsInvoker-success.svg)](THIRD_PARTY_LICENSES.md)
-[![Datenschutz: Local-First](https://img.shields.io/badge/datenschutz-Local--First%20%7C%20Zero--Egress-brightgreen.svg)](SECURITY.md)
-[![Sicherheitsrichtlinie](https://img.shields.io/badge/sicherheit-48h%20SLA-blue.svg)](SECURITY.md)
 [![LLM OS](https://img.shields.io/badge/LLM--OS-SQLite%20Substrate-blueviolet.svg)](https://github.com/open201miles/gardener)
 [![Teil von ellmos-ai](https://img.shields.io/badge/ecosystem-ellmos--ai-informational.svg)](https://github.com/ellmos-ai)
 [![open-bricks](https://img.shields.io/badge/umbrella-open--bricks-blue.svg)](https://github.com/open-bricks)
@@ -40,7 +35,7 @@
 | 01 | [Funktionen & Kernprimitive](#sec-01) | [Features & Core Primitives](#sec-01) | [`#sec-01`](#sec-01) |
 | 02 | [Systemarchitektur & Topologie](#sec-02) | [System Architecture & Topology](#sec-02) | [`#sec-02`](#sec-02) |
 | 03 | [Zielgruppen & Auffindbarkeit](#sec-03) | [Target Personas & Discoverability](#sec-03) | [`#sec-03`](#sec-03) |
-| 04 | [Vergleichsmatrix vs. Alternativen](#sec-04) | [Comparative Matrix vs. Alternatives](#sec-04) | [`#sec-04`](#sec-04) |
+| 04 | [Eigenschaften im Überblick](#sec-04) | [At a glance](#sec-04) | [`#sec-04`](#sec-04) |
 | 05 | [Duale Mermaid-Diagramme](#sec-05) | [Dual Mermaid Diagrams](#sec-05) | [`#sec-05`](#sec-05) |
 | 06 | [Governance & Laufzeit-Invarianten](#sec-06) | [Governance & Runtime Invariants](#sec-06) | [`#sec-06`](#sec-06) |
 | 07 | [Datenmodell & Everything-Substrat](#sec-07) | [Data Model & Everything Substrate](#sec-07) | [`#sec-07`](#sec-07) |
@@ -127,7 +122,7 @@ Gardener ersetzt fragmentierte Microservice-Gedächtnisse durch ein einzelnes, h
 | - Cloud-Leak-Schutz: Erkennung und Protokollierung in Cloud-Pfaden (`~/OneDrive`)      |
 | - Pfad-Traversierungs-Schutz: Strikte Zurückweisung von `../` und absoluten Pfaden    |
 | - Level 1 Plain-Text SBOM: `THIRD_PARTY_LICENSES.txt` & Vollständige Invariantenmatrix|
-| - Gesetzlicher Hinweis: § 521 BGB Haftungsausschluss & Verbindliche 48h Security SLA   |
+| - Gesetzlicher Hinweis: § 521 BGB Haftungsausschluss & Angestrebte 48h Security SLA    |
 +========================================================================================+
 ```
 
@@ -190,20 +185,20 @@ unprivileged agent tool workspace
 ---
 
 <a id="sec-04"></a><a id="4-vergleichsmatrix-vs-alternativen"></a><a id="4-comparative-matrix-vs-alternatives"></a><a id="comparative-matrix"></a>
-## 4. Vergleichsmatrix vs. Alternativen
+## 4. Eigenschaften im Überblick
 
-| Dimension | Invariante | Gardener OS (`open201miles/gardener`) | MemGPT / Letta | LangChain / LlamaIndex | ChromaDB / Pinecone | Standard-Dateisystem + Grep |
-|---|---|---|---|---|---|---|
-| **1. Offline & Zero-Egress** | `INV-LOCAL-01` | **Ja (100% Lokales SQLite)** | Benötigt Server-Dienst / API | Cloud-API-Wrapper typisch | Vektor-API / Telemetrie | Ja (Lokale Festplatte) |
-| **2. Unprivilegierte Sicherheit** | `INV-RUNAS-02` | **Ja (`RunAsInvoker` User-Modus)** | Container / Root-Dienst | Prozessabhängig | Prozessabhängig | Nutzerabhängig |
-| **3. Gedächtnis- & Such-Engine** | `INV-FTS-03` | **SQLite FTS5 BM25 Engine** | Vektor-DB + LLM-Tiering | Vektor-Store-Wrapper | Dichte Embeddings (Drift) | Grep / Regex (Unsortiert) |
-| **4. Secret-Schwärzung** | `INV-SEC-04` | **Ja (13 Credential-Familien)** | Nein (Speichert Rohdaten) | Nein (Zusatztool nötig) | Nein (Speichert Rohdaten) | Keine (Rohdaten) |
-| **5. Cloud-Leak-Erkennung** | `INV-CLOUD-05` | **Ja (Idempotenter Cloud-Alarm)** | Nein | Nein | Nein | Keine |
-| **6. Externe Quell-Isolation** | `INV-RO-06` | **Ja (`mode=ro` DBs + Globs)** | Nein (Einzelne Haupt-DB) | Variiert | Dedizierte Vektor-DB | Geteilter Lese-/Schreibzugriff |
-| **7. Ausführungsgrenze** | `INV-TRAV-07` | **Ja (Isoliertes Workspace)** | Docker / Subprozesse | Code-Interpreter-Agenten | Keine (Nur Vektorsuche) | Direkte Shell-Ausführung |
-| **8. Einheitliches Substrat** | `INV-SUB-08` | **Ja (Ein-Tabellen-Substrat)** | Mehrere Tabellen + DBs | Zersplitterte Speicher | Nur Vektoren (Keine Tools) | Fragmentierte Dateien |
-| **9. Dokumentations-Parität** | `INV-DOCS-09` | **Ja (18 Pkte DE/EN + `llms.txt`)** | Nur englische Dokumentation | Nur englische Dokumentation | Nur englische Dokumentation | Fragmentierte Doku |
-| **10. Open Governance & SLA** | `INV-SLA-10` | **MIT (48h Antwort / 5d Triage)** | Apache-2.0 / Kommerziell | MIT / Kommerziell | Apache-2.0 / Proprietär | Variiert |
+| Dimension | Invariante | Gardener OS (`open201miles/gardener`) |
+|---|---|---|
+| **1. Offline & Zero-Egress** | `INV-LOCAL-01` | **Ja (100% Lokales SQLite)** |
+| **2. Unprivilegierte Sicherheit** | `INV-RUNAS-02` | **Ja (`RunAsInvoker` User-Modus)** |
+| **3. Gedächtnis- & Such-Engine** | `INV-FTS-03` | **SQLite FTS5 BM25 Engine** |
+| **4. Secret-Schwärzung** | `INV-SEC-04` | **Ja (13 Credential-Familien)** |
+| **5. Cloud-Leak-Erkennung** | `INV-CLOUD-05` | **Ja (Idempotenter Cloud-Alarm)** |
+| **6. Externe Quell-Isolation** | `INV-RO-06` | **Ja (`mode=ro` DBs + Globs)** |
+| **7. Ausführungsgrenze** | `INV-TRAV-07` | **Ja (Isoliertes Workspace)** |
+| **8. Einheitliches Substrat** | `INV-SUB-08` | **Ja (Ein-Tabellen-Substrat)** |
+| **9. Dokumentations-Parität** | `INV-DOCS-09` | **Ja (18 Pkte DE/EN + `llms.txt`)** |
+| **10. Open Governance & SLA** | `INV-SLA-10` | **MIT (48h Antwort / 5d Triage)** |
 
 ---
 
@@ -301,7 +296,7 @@ Gardener garantiert 10 strikte architektonische Prinzipien für den sicheren, lo
 | 7 | **`INV-TRAV-07` Pfad-Sicherheit & Workspace-Isolation** | `materialize()` und `absorb()` bereinigen Dateinamen und blockieren Pfad-Traversal (`../`, absolute Pfade). | Dateisystem-Sicherheitsgrenze |
 | 8 | **`INV-SUB-08` Einheitliches Everything-Substrat** | Eine einzige `everything`-Tabelle für Wissen, Werkzeuge, Notizen, Aufgaben und Dokumente auf zwei SQLite-Dateien. | Substrat-Architektur |
 | 9 | **`INV-DOCS-09` Zweisprachige Dokumentationsparität** | 100% Parität zwischen englischer und deutscher Dokumentation sowie Vertragstests zur Einhaltung aller Invarianten. | Test-Suite-Absicherung |
-| 10 | **`INV-SLA-10` Open-Source-Governance & SLA** | Freie MIT-Lizenz, transparente GitHub-Verwaltung und verbindliches 48h-Erstkontakt- / 5-Tage-Triage-Sicherheits-SLA. | Community-Verpflichtung |
+| 10 | **`INV-SLA-10` Open-Source-Governance & SLA** | Freie MIT-Lizenz, transparente GitHub-Verwaltung und angestrebtes 48h-Erstkontakt- / 5-Tage-Triage-Sicherheits-SLA. | Community-Ziel |
 
 ---
 
@@ -607,7 +602,7 @@ Detaillierte Lizenzinformationen, die vollständige Level 1 Software-Stückliste
 Gardener ist ein **lokales Werkzeug für Einzelbenutzer mit unprivilegierter Ausführung**. Die Ausführung von Werkzeugen (`run()`) erfolgt mit den Rechten Ihres regulären Benutzerkontos. Absorbieren, speichern und führen Sie nur Inhalte aus, denen Sie vertrauen.
 
 - **Schwachstellenmeldung**: Siehe [SECURITY.md](SECURITY.md): vertraulich über GitHub Security Advisories, sofern aktiviert, sonst über ein minimales Issue `Security contact request` ohne technische Details.
-- **Sicherheits-SLA**: Garantierte Erstreaktion innerhalb von **48 Stunden** und Triage innerhalb von **5 Werktagen**. Siehe [SECURITY.md](SECURITY.md).
+- **Sicherheits-SLA**: Angestrebte Erstreaktion innerhalb von **48 Stunden** und Triage innerhalb von **5 Werktagen**. Siehe [SECURITY.md](SECURITY.md).
 
 ### Geschwisterwerkzeuge & Ökosystem-Matrix
 

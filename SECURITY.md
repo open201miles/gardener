@@ -1,5 +1,9 @@
 # Security Policy / Sicherheitsrichtlinie
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 [English](#english) · [Deutsch](#deutsch)
 
 ---
@@ -42,7 +46,7 @@ If you discover a security issue or vulnerability in Gardener OS:
 2. Preferred: **GitHub Private Vulnerability Reporting** at [github.com/open201miles/gardener/security/advisories](https://github.com/open201miles/gardener/security/advisories). As of 2026-12-14 private vulnerability reporting is disabled on this repository, so this form may not be available yet.
 3. Fallback (minimal contact request): open an [issue titled `Security contact request`](https://github.com/open201miles/gardener/issues/new?title=Security+contact+request) that contains **no technical details** (no affected component, no reproduction steps, no exploit). The maintainer replies there and agrees a private channel with you. No e-mail address is published here because none has been verified as deliverable.
 
-**Response SLA:** We acknowledge vulnerability reports within 48 hours and provide an initial triage assessment within 5 business days, coordinating fixes prior to public disclosure.
+**Response SLA:** We aim to acknowledge vulnerability reports within 48 hours and provide an initial triage assessment within 5 business days, coordinating fixes prior to public disclosure.
 
 ---
 
