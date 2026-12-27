@@ -6,6 +6,11 @@
   "kind": "service",
   "status": "active",
   "visibility": "public",
+  "languages": ["de", "en"],
+  "docs": {
+    "readme": "README.md",
+    "doc_de": "README_de.md"
+  },
   "provides": [
     "memory.organic",
     "knowledge.index",
