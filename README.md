@@ -13,12 +13,7 @@
 [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg)](https://github.com/open201miles/gardener)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
-[![Verified: 2026-11-02](https://img.shields.io/badge/verified-2026--11--02-blue.svg)](https://github.com/open201miles/gardener)
-[![Tests: 239 passed](https://img.shields.io/badge/tests-239%20passed-brightgreen.svg)](https://github.com/open201miles/gardener)
-[![Level 1 SBOM: Plain Text Audited](https://img.shields.io/badge/Level_1_SBOM-Plain_Text_Audited-brightgreen.svg)](THIRD_PARTY_LICENSES.txt)
 [![Execution: RunAsInvoker](https://img.shields.io/badge/execution-RunAsInvoker-success.svg)](THIRD_PARTY_LICENSES.md)
-[![Privacy: Local-First](https://img.shields.io/badge/privacy-Local--First%20%7C%20Zero--Egress-brightgreen.svg)](SECURITY.md)
-[![Security Policy](https://img.shields.io/badge/security-48h%20SLA-blue.svg)](SECURITY.md)
 [![LLM OS](https://img.shields.io/badge/LLM--OS-SQLite%20Substrate-blueviolet.svg)](https://github.com/open201miles/gardener)
 [![Part of ellmos-ai](https://img.shields.io/badge/ecosystem-ellmos--ai-informational.svg)](https://github.com/ellmos-ai)
 [![open-bricks](https://img.shields.io/badge/umbrella-open--bricks-blue.svg)](https://github.com/open-bricks)
@@ -40,7 +35,7 @@
 | 01 | [Features & Core Primitives](#sec-01) | [Funktionen & Kernprimitive](#sec-01) | [`#sec-01`](#sec-01) |
 | 02 | [System Architecture & Topology](#sec-02) | [Systemarchitektur & Topologie](#sec-02) | [`#sec-02`](#sec-02) |
 | 03 | [Target Personas & Discoverability](#sec-03) | [Zielgruppen & Auffindbarkeit](#sec-03) | [`#sec-03`](#sec-03) |
-| 04 | [Comparative Matrix vs. Alternatives](#sec-04) | [Vergleichsmatrix vs. Alternativen](#sec-04) | [`#sec-04`](#sec-04) |
+| 04 | [At a glance](#sec-04) | [Eigenschaften im Überblick](#sec-04) | [`#sec-04`](#sec-04) |
 | 05 | [Dual Mermaid Diagrams](#sec-05) | [Duale Mermaid-Diagramme](#sec-05) | [`#sec-05`](#sec-05) |
 | 06 | [Governance & Runtime Invariants](#sec-06) | [Governance & Laufzeit-Invarianten](#sec-06) | [`#sec-06`](#sec-06) |
 | 07 | [Data Model & Everything Substrate](#sec-07) | [Datenmodell & Everything-Substrat](#sec-07) | [`#sec-07`](#sec-07) |
@@ -127,7 +122,7 @@ Gardener replaces complex distributed memory microservices with a single, high-p
 | - Cloud Leak Defense: Real-Time Detection & Alerting in Synced Paths (`~/OneDrive`)    |
 | - Path Traversal Sanitization: Strict Rejection of `../` and Absolute Path Injections  |
 | - Level 1 Plain-Text SBOM: `THIRD_PARTY_LICENSES.txt` & Full SPDX Invariant Matrix     |
-| - Statutory Notice: § 521 BGB Gratuitous Loan Disclaimer & Committed 48h Security SLA  |
+| - Statutory Notice: § 521 BGB Gratuitous Loan Disclaimer & Targeted 48h Security SLA   |
 +========================================================================================+
 ```
 
@@ -172,38 +167,23 @@ User Sync Directory (Cloud-Ready, Override with GARDENER_HOME):
 - **`[PERSONA-03]` Multi-Agent Fleet Architects**: System designers orchestrating multi-agent systems requiring cross-session memory consolidation, shared task prioritization, and safe ephemeral tool execution.
 - **`[PERSONA-04]` SQLite & Local-Tool Enthusiasts**: Developers who appreciate clean, single-file architectures where all state (tools, memory, tasks, knowledge) lives in a battle-tested SQLite database rather than complex microservice clusters.
 
-### High-Intent Search Queries & Discovery Context
-
-Use the canonical search identifier `open201miles/gardener` to locate this project. The short name `gardener` collides with gardening websites, botanical tools, and Sesame Street results.
-
-```text
-open201miles/gardener
-sqlite llm operating system
-local-first agent memory substrate
-offline fts5 agent knowledge base
-zero egress multi-agent memory
-ellmos-ai gardener sqlite
-deterministic agent memory bm25
-unprivileged agent tool workspace
-```
-
 ---
 
 <a id="sec-04"></a><a id="4-comparative-matrix-vs-alternatives"></a><a id="comparative-matrix"></a>
-## 4. Comparative Matrix vs. Alternatives
+## 4. At a glance
 
-| Dimension | Invariant | Gardener OS (`open201miles/gardener`) | MemGPT / Letta | LangChain / LlamaIndex | ChromaDB / Pinecone | Plain OS Filesystem + Grep |
-|---|---|---|---|---|---|---|
-| **1. Offline & Zero-Egress** | `INV-LOCAL-01` | **Yes (100% Local SQLite)** | Requires server daemon / API | Cloud API wrappers typical | Vector API / telemetry | Yes (Local disk) |
-| **2. Non-Elevation Security** | `INV-RUNAS-02` | **Yes (`RunAsInvoker` User Mode)** | Container / Root daemon | Process dependent | Process dependent | Depends on user |
-| **3. Memory & Search Substrate** | `INV-FTS-03` | **SQLite FTS5 BM25 Engine** | Vector DB + LLM tiering | Vector store wrappers | Dense embeddings (Drift) | Grep / Regex (Unranked) |
-| **4. Secret Redaction** | `INV-SEC-04` | **Yes (13 Credential Families)** | No (Stores raw text) | No (External tool needed) | No (Stores raw text) | None (Raw disk) |
-| **5. Cloud Leak Detection** | `INV-CLOUD-05` | **Yes (Idempotent Cloud Alarm)** | No | No | No | None |
-| **6. Read-Only Foreign Isolation** | `INV-RO-06` | **Yes (`mode=ro` DBs + Globs)** | No (Single dedicated DB) | Varies | Dedicated vector DB | Read/Write shared |
-| **7. Execution Boundary** | `INV-TRAV-07` | **Yes (Isolated Workspace)** | Docker / Subprocess | Code interpreter agents | None (Vector search only) | Direct shell execution |
-| **8. Unified Everything Substrate** | `INV-SUB-08` | **Yes (Single Table Substrate)** | Multiple SQL tables + DB | Disparate storage layers | Vectors only (No tools) | Fragmented files |
-| **9. Spec & Documentation Parity** | `INV-DOCS-09` | **Yes (18 Pts EN/DE + `llms.txt`)** | English docs only | English docs only | English docs only | Dispersed docs |
-| **10. Open Governance & SLA** | `INV-SLA-10` | **MIT (48h Response / 5d Triage)** | Apache-2.0 / Commercial | MIT / Commercial | Apache-2.0 / Proprietary | Varies |
+| Dimension | Invariant | Gardener OS (`open201miles/gardener`) |
+|---|---|---|
+| **1. Offline & Zero-Egress** | `INV-LOCAL-01` | **Yes (100% Local SQLite)** |
+| **2. Non-Elevation Security** | `INV-RUNAS-02` | **Yes (`RunAsInvoker` User Mode)** |
+| **3. Memory & Search Substrate** | `INV-FTS-03` | **SQLite FTS5 BM25 Engine** |
+| **4. Secret Redaction** | `INV-SEC-04` | **Yes (13 Credential Families)** |
+| **5. Cloud Leak Detection** | `INV-CLOUD-05` | **Yes (Idempotent Cloud Alarm)** |
+| **6. Read-Only Foreign Isolation** | `INV-RO-06` | **Yes (`mode=ro` DBs + Globs)** |
+| **7. Execution Boundary** | `INV-TRAV-07` | **Yes (Isolated Workspace)** |
+| **8. Unified Everything Substrate** | `INV-SUB-08` | **Yes (Single Table Substrate)** |
+| **9. Spec & Documentation Parity** | `INV-DOCS-09` | **Yes (18 Pts EN/DE + `llms.txt`)** |
+| **10. Open Governance & SLA** | `INV-SLA-10` | **MIT (48h Response / 5d Triage)** |
 
 ---
 
@@ -301,7 +281,7 @@ Gardener enforces 10 strict architectural guarantees for safe, predictable, and 
 | 7 | **`INV-TRAV-07` Path Traversal & Workspace Isolation** | `materialize()` and `absorb()` sanitize target filenames, rejecting directory traversal attempts (`../`, absolute paths) to prevent escapes. | Filesystem Boundary Gate |
 | 8 | **`INV-SUB-08` Unified Everything Substrate** | A single `everything` table storing knowledge, tools, memories, tasks, and documents, partitioned physically across `gardener.db` and `user.db`. | Substrate Architecture |
 | 9 | **`INV-DOCS-09` Dual-Language & Metadata Parity** | 100% German/English parity across READMEs, CLI documentation, and automated contract tests verifying all invariants. | Contract Test Suite |
-| 10 | **`INV-SLA-10` Open Source Governance & SLA** | Permissive MIT License, public GitHub issues, and a committed 48h initial response / 5d triage security SLA. | Community Commitment |
+| 10 | **`INV-SLA-10` Open Source Governance & SLA** | Permissive MIT License, public GitHub issues, and a targeted 48h initial response / 5d triage security SLA. | Community Goal |
 
 ---
 
@@ -629,7 +609,7 @@ Detailed license information, full dependency SBOM, SPDX identifiers, `RunAsInvo
 Gardener is a **local, single-user tool with unprivileged user-mode execution**. Tool execution (`run()`) executes code with your standard user permissions. Only absorb, store, and execute code from trusted sources.
 
 - **Vulnerability Reporting**: See [SECURITY.md](SECURITY.md): private GitHub Security Advisory when enabled, otherwise a minimal `Security contact request` issue without technical details.
-- **Security SLA**: Committed initial response within **48 hours** and issue triage within **5 business days**. See [SECURITY.md](SECURITY.md).
+- **Security SLA**: Targeted initial response within **48 hours** and issue triage within **5 business days**. See [SECURITY.md](SECURITY.md).
 
 ### Sibling Projects & Ecosystem Matrix
 

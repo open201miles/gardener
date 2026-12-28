@@ -70,7 +70,7 @@ Gardener adheres to ten foundational governance and runtime invariants:
 | `INV-TRAV-07` | Path Traversal & Workspace Isolation | `materialize()` and `absorb()` sanitize target filenames, rejecting directory traversal attempts (`../`, absolute paths) to prevent escapes. | `tests/test_gardener_core.py` |
 | `INV-SUB-08` | Unified Everything Substrate | Dual SQLite database substrate (`gardener.db` / `user.db`) unifying memory, tools, tasks, and documents in a single typed table. | `tests/test_gardener_core.py` |
 | `INV-DOCS-09` | 1:1 Bilingual Parity & Machine-Readable Spec | Symmetrical 18-point documentation parity across English (`README.md`) and German (`README_de.md`) backed by `llms.txt`. | `tests/test_metadata.py` |
-| `INV-SLA-10` | Open Source Governance & SLA | MIT License, public GitHub issues, and committed 48h initial response / 5d triage security SLA. | `SECURITY.md` & `tests/test_metadata.py` |
+| `INV-SLA-10` | Open Source Governance & SLA | MIT License, public GitHub issues, and targeted 48h initial response / 5d triage security SLA. | `SECURITY.md` & `tests/test_metadata.py` |
 
 ---
 
